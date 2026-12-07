@@ -550,7 +550,7 @@
           </div>
         </div>
 
-        <!-- High-Impact Callout Banner: 101 Métricas Homologadas + Explorar Arquitectura CTA -->
+        <!-- High-Impact Callout Banner: 99 Métricas Homologadas + Explorar Arquitectura CTA -->
         <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div class="flex items-center gap-4">
             <div class="px-4 py-2.5 rounded-2xl bg-brand-gradient-subtle border border-pink-200/80 shrink-0">
@@ -1104,13 +1104,13 @@
     // =========================================================================
 
     // 1. Número total de métricas homologadas mostrado en la portada (Overview)
-    const TOTAL_HOMOLOGATED_METRICS = 100;
+    const TOTAL_HOMOLOGATED_METRICS = 99;
 
     // 2. Contadores de fuentes mostrados en la pestaña "03 Infraestructura"
     // 24 fuentes en BigQuery + 11 fuentes en Google Sheets = 35 fuentes en total
     const INFRA_SUMMARY_COUNTS = {
-      totalSources: 35,
-      bigQuerySources: 24,
+      totalSources: 34,
+      bigQuerySources: 23,
       googleSheetsSources: 11
     };
 
@@ -1133,28 +1133,15 @@
           'Mesas de ayuda imputables al Seller'
         ]
       },
-      {
-        id: 'bq-02',
-        tableName: 'LOGISTIC_INFO_PEDIDOS_RALM',
-        domain: 'Logística y servicio',
-        sourceType: 'BigQuery',
-        sourceIdentifier: 'PEDIDO',
-        frequency: 'Pendiente de definición',
-        schedule: 'Pendiente de definición',
-        mappedAreas: ['Client Success'],
-        metricsList: [
-          'Porcentaje de pedidos con retorno en tiempo',
-          'Tiempo de estadía en Logística Inversa de mercancía'
-        ]
-      },
+     
       {
         id: 'bq-03',
         tableName: 'VFAC_SUCCESS_CLIENT_DEVOS_MKP',
         domain: 'Logística y servicio',
         sourceType: 'BigQuery',
         sourceIdentifier: 'PEDIDO',
-        frequency: 'Pendiente de definición',
-        schedule: 'Pendiente de definición',
+        frequency: 'Cada hora',
+        schedule: 'Continuo (cada hora)',
         mappedAreas: ['Client Success'],
         metricsList: [
           'Porcentaje de pedidos C&C procesados en tiempo',
@@ -1188,7 +1175,8 @@
           'Éxito de entrega de los pedidos enviados',
           'Cumplimiento Next Day (para pedidos elegibles)',
           'Entregas dentro de plazo prometido',
-          'Cancelaciones logísticas sobre pedidos creados'
+          'Cancelaciones logísticas sobre pedidos creados',
+          'Porcentaje de pedidos con retorno en tiempo'
         ]
       },
       {
@@ -1433,8 +1421,8 @@
         domain: 'Finanzas',
         sourceType: 'BigQuery',
         sourceIdentifier: 'PEDIDO',
-        frequency: 'Pendiente de definición',
-        schedule: 'Pendiente de definición',
+        frequency: 'CADA MARTES',
+        schedule: 'CADA MARTES',
         mappedAreas: ['Finanzas'],
         metricsList: [
           'Resultado neto',
@@ -1664,7 +1652,22 @@
         metricsList: [
           'Citas de Logística Inversa'
         ]
+      },
+      {
+        id: 'sh-11',
+        tableName: 'SOLICITUDES',
+        domain: 'Sistemas',
+        sourceType: 'Google Sheets',
+        sourceIdentifier: 'ÁREA',
+        frequency: 'CADA MES',
+        schedule: 'CADA MES',
+        mappedAreas: ['Sistemas'],
+        metricsList: [
+          'Prevención pérdida de dinero',
+          'Horas Hombre Automatizadas'
+        ]
       }
+   
     ];
 
     // 4. Catálogo de Métricas en "04 Métricas" (A días vencidos vs Al corte vs Por definir)
@@ -1758,9 +1761,8 @@
       { id: 'SIS_015', name: 'Porcentaje de pedidos con GEE antes de aceptar el pedido', domain: 'Sistemas e integraciones', area: 'Sistemas', status: 'vencidos', overdueDays: '1 día' },
       { id: 'SIS_016', name: 'NPS Sellers (Integraciones)', domain: 'Sistemas e integraciones', area: 'Sistemas', status: 'vencidos', overdueDays: '1 día' },
       { id: 'SIS_017', name: 'Visibles (Integraciones)', domain: 'Sistemas e integraciones', area: 'Sistemas', status: 'vencidos', overdueDays: '1 día' },
-      { id: 'SIS_018', name: 'Prevención pérdida dinero', domain: 'Sistemas e integraciones', area: 'Sistemas', status: 'vencidos', overdueDays: '1 día' },
-      { id: 'SIS_019', name: 'Impacto económico de automatizaciones', domain: 'Sistemas e integraciones', area: 'Sistemas', status: 'vencidos', overdueDays: '1 día' },
-      { id: 'SIS_020', name: 'Horas Hombre automatizadas', domain: 'Sistemas e integraciones', area: 'Sistemas', status: 'vencidos', overdueDays: '1 día' },
+      { id: 'SIS_018', name: 'Prevención pérdida dinero', domain: 'Sistemas e integraciones', area: 'Sistemas', status: 'corte', overdueDays: 'Mensual' },
+      { id: 'SIS_019', name: 'Horas Hombre automatizadas', domain: 'Sistemas e integraciones', area: 'Sistemas', status: 'corte', overdueDays: 'Mensual'},
 
       // --- FINANZAS ---
       { id: 'FIN_001', name: 'Resultado neto', domain: 'Finanzas', area: 'Finanzas', status: 'pendiente', overdueDays: null },
